@@ -41,9 +41,21 @@ Built with pure **SwiftUI + AppKit + ScreenCaptureKit + CoreAudio**—zero third
 ## Installation
 
 1. Download **`NotchPet-Installer.dmg`** from [Releases](https://github.com/ccpwas/NotchPet/releases) (or build it locally with `./build_dmg.sh`).
-2. Open the `.dmg` and drag **NotchPet** into **Applications**.
+2. Open the `.dmg` and drag **NotchPet** into your **Applications** folder.
 3. Launch **NotchPet** from Applications.
-   > **Note**: Because this open-source build is ad-hoc signed, macOS may prompt about an unidentified developer on first open—simply **Right-click → Open** (or allow it in **System Settings → Privacy & Security**).
+
+### First-Launch Security Approval (Required for Downloaded Builds)
+
+Because NotchPet is free, open-source, and ad-hoc signed (not notarized with a paid Apple Developer ID), macOS Gatekeeper will block it on the first open:
+
+1. Try opening **NotchPet** once from **Applications** — when macOS says Apple cannot verify the developer, click **Done**.
+2. Open **System Settings → Privacy & Security**, scroll down to the **Security** section, and click **Open Anyway** next to *"NotchPet was blocked to protect your Mac"*.
+3. Confirm with Touch ID or your Mac password. After this one-time approval, NotchPet will open normally every time.
+
+> **Terminal shortcut (optional):** You can also remove the browser download quarantine flag directly by running:
+> ```bash
+> xattr -cr /Applications/NotchPet.app
+> ```
 
 ## Building from Source
 
