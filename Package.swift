@@ -2,17 +2,17 @@
 import PackageDescription
 
 let package = Package(
-    name: "NotchPet",
+    name: "PetIsland",
     platforms: [
         .macOS(.v14)
     ],
     products: [
-        .executable(name: "NotchPet", targets: ["NotchPet"])
+        .executable(name: "PetIsland", targets: ["PetIsland"])
     ],
     targets: [
         .executableTarget(
-            name: "NotchPet",
-            path: "Sources/NotchPet"
+            name: "PetIsland",
+            path: "Sources/PetIsland"
         )
     ]
 )

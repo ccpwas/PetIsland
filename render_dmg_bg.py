@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Programmatically renders the 600x380 pixel-art background PNG for NotchPet's macOS DMG installer."""
+"""Programmatically renders the 600x380 pixel-art background PNG for PetIsland's macOS DMG installer."""
 
 import os
 import struct
@@ -126,7 +126,7 @@ def main():
     fill_rect(buf, W, H, 0, H - 14, W, 14, (36, 72, 48))
 
     # Header pixel text
-    draw_text(buf, W, H, "NOTCHPET", W // 2, 30, 5, (255, 232, 122))
+    draw_text(buf, W, H, "PETISLAND", W // 2, 30, 5, (255, 232, 122))
     draw_text(buf, W, H, "DRAG TO APPLICATIONS TO INSTALL", W // 2, 72, 2, (206, 222, 248))
 
     # Subtle drop-zone dashed pixel frames behind icon centers (155, 195) and (445, 195)

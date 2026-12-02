@@ -3,10 +3,10 @@ set -euo pipefail
 
 cd "$(dirname "$0")"
 
-APP_NAME="NotchPet"
-VOL_NAME="NotchPet Installer"
-DMG_OUT="NotchPet-Installer.dmg"
-RW_DMG="NotchPet-rw.dmg"
+APP_NAME="PetIsland"
+VOL_NAME="PetIsland Installer"
+DMG_OUT="PetIsland-Installer.dmg"
+RW_DMG="PetIsland-rw.dmg"
 
 if [[ ! -d "${APP_NAME}.app" ]]; then
   ./build_app.sh

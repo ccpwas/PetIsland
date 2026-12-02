@@ -217,7 +217,7 @@ struct NotchIslandView: View {
 
         return VStack(spacing: 7) {
             HStack {
-                Text("ADOPT YOUR NOTCH PET")
+                Text("ADOPT YOUR PETISLAND PET")
                     .font(.system(size: 11, weight: .heavy, design: .monospaced))
                     .foregroundStyle(.yellow)
                 Spacer()

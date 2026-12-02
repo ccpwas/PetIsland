@@ -3,8 +3,8 @@ set -euo pipefail
 
 cd "$(dirname "$0")"
 
-APP_DIR="NotchPet.app"
-STAGE_DIR="NotchPet.app.staging"
+APP_DIR="PetIsland.app"
+STAGE_DIR="PetIsland.app.staging"
 rm -rf "$STAGE_DIR"
 mkdir -p "$STAGE_DIR/Contents/MacOS" "$STAGE_DIR/Contents/Resources"
 
@@ -31,12 +31,12 @@ EOF
   EXTRA_FLAGS+=(-vfsoverlay "$TMP_DIR/vfs.yaml" -module-cache-path "$TMP_DIR/modcache")
 fi
 
-echo "Compiling NotchPet..."
+echo "Compiling PetIsland..."
 swiftc -O \
   "${EXTRA_FLAGS[@]}" \
   -sdk "$SDK_PATH" \
   -target arm64-apple-macosx14.0 \
-  Sources/NotchPet/*.swift \
+  Sources/PetIsland/*.swift \
   -framework AppKit \
   -framework SwiftUI \
   -framework Combine \
@@ -44,7 +44,7 @@ swiftc -O \
   -framework CoreMedia \
   -framework CoreAudio \
   -framework CoreGraphics \
-  -o "$STAGE_DIR/Contents/MacOS/NotchPet"
+  -o "$STAGE_DIR/Contents/MacOS/PetIsland"
 
 if [[ ! -f "AppIcon.icns" ]]; then
   python3 render_icon.py
@@ -59,15 +59,15 @@ cat > "$STAGE_DIR/Contents/Info.plist" << 'EOF'
     <key>CFBundleDevelopmentRegion</key>
     <string>en</string>
     <key>CFBundleExecutable</key>
-    <string>NotchPet</string>
+    <string>PetIsland</string>
     <key>CFBundleIconFile</key>
     <string>AppIcon</string>
     <key>CFBundleIdentifier</key>
-    <string>com.local.NotchPet</string>
+    <string>com.local.PetIsland</string>
     <key>CFBundleInfoDictionaryVersion</key>
     <string>6.0</string>
     <key>CFBundleName</key>
-    <string>NotchPet</string>
+    <string>PetIsland</string>
     <key>CFBundlePackageType</key>
     <string>APPL</string>
     <key>CFBundleShortVersionString</key>
@@ -81,18 +81,18 @@ cat > "$STAGE_DIR/Contents/Info.plist" << 'EOF'
     <key>NSHighResolutionCapable</key>
     <true/>
     <key>NSScreenCaptureUsageDescription</key>
-    <string>NotchPet uses System Audio access solely to detect the live beat and BPM of native music players so your pet can react to your music.</string>
+    <string>PetIsland uses System Audio access solely to detect the live beat and BPM of native music players so your pet can react to your music.</string>
     <key>NSAudioCaptureUsageDescription</key>
-    <string>NotchPet captures audio only from native desktop music players to detect the live beat and BPM so your pet can react to your music.</string>
+    <string>PetIsland captures audio only from native desktop music players to detect the live beat and BPM so your pet can react to your music.</string>
     <key>NSAppleEventsUsageDescription</key>
-    <string>NotchPet checks currently playing track info from Apple Music or Spotify so your pet can match your song's mood.</string>
+    <string>PetIsland checks currently playing track info from Apple Music or Spotify so your pet can match your song's mood.</string>
 </dict>
 </plist>
 EOF
 
 # Sign with a stable identifier requirement so macOS Privacy & Security (TCC)
 # keeps permissions valid across future rebuilds instead of binding to a per-build cdhash.
-codesign --force --deep --sign - -r='designated => identifier "com.local.NotchPet"' "$STAGE_DIR" >/dev/null 2>&1 || true
+codesign --force --deep --sign - -r='designated => identifier "com.local.PetIsland"' "$STAGE_DIR" >/dev/null 2>&1 || true
 rm -rf "$APP_DIR"
 mv "$STAGE_DIR" "$APP_DIR"
 touch "$APP_DIR"

@@ -1,4 +1,4 @@
-# NotchPet
+# PetIsland
 
 A native macOS Dynamic Island pixel-art pet companion that lives in your MacBook's notch (or centered at the top of any external display).
 
@@ -40,21 +40,21 @@ Built with pure **SwiftUI + AppKit + ScreenCaptureKit + CoreAudio**—zero third
 
 ## Installation
 
-1. Download **`NotchPet-Installer.dmg`** from [Releases](https://github.com/ccpwas/NotchPet/releases) (or build it locally with `./build_dmg.sh`).
-2. Open the `.dmg` and drag **NotchPet** into your **Applications** folder.
-3. Launch **NotchPet** from Applications.
+1. Download **`PetIsland-Installer.dmg`** from [Releases](https://github.com/ccpwas/PetIsland/releases) (or build it locally with `./build_dmg.sh`).
+2. Open the `.dmg` and drag **PetIsland** into your **Applications** folder.
+3. Launch **PetIsland** from Applications.
 
 ### First-Launch Security Approval (Required for Downloaded Builds)
 
-Because NotchPet is free, open-source, and ad-hoc signed (not notarized with a paid Apple Developer ID), macOS Gatekeeper will block it on the first open:
+Because PetIsland is free, open-source, and ad-hoc signed (not notarized with a paid Apple Developer ID), macOS Gatekeeper will block it on the first open:
 
-1. Try opening **NotchPet** once from **Applications** — when macOS says Apple cannot verify the developer, click **Done**.
-2. Open **System Settings → Privacy & Security**, scroll down to the **Security** section, and click **Open Anyway** next to *"NotchPet was blocked to protect your Mac"*.
-3. Confirm with Touch ID or your Mac password. After this one-time approval, NotchPet will open normally every time.
+1. Try opening **PetIsland** once from **Applications** — when macOS says Apple cannot verify the developer, click **Done**.
+2. Open **System Settings → Privacy & Security**, scroll down to the **Security** section, and click **Open Anyway** next to *"PetIsland was blocked to protect your Mac"*.
+3. Confirm with Touch ID or your Mac password. After this one-time approval, PetIsland will open normally every time.
 
 > **Terminal shortcut (optional):** You can also remove the browser download quarantine flag directly by running:
 > ```bash
-> xattr -cr /Applications/NotchPet.app
+> xattr -cr /Applications/PetIsland.app
 > ```
 
 ## Building from Source
@@ -62,7 +62,7 @@ Because NotchPet is free, open-source, and ad-hoc signed (not notarized with a p
 Requires macOS 14+ (Apple Silicon) and Xcode Command Line Tools (`swiftc`).
 
 ```bash
-# Build NotchPet.app (with programmatically rendered Pomeranian AppIcon.icns)
+# Build PetIsland.app (with programmatically rendered Pomeranian AppIcon.icns)
 ./build_app.sh
 
 # Build the drag-to-Applications macOS installer (.dmg)

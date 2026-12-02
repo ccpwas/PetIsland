@@ -25,8 +25,8 @@ struct MusicPermissionGuideView: View {
             }
 
             VStack(alignment: .leading, spacing: 8) {
-                stepRow(number: "1", text: "In System Settings → Privacy & Security → Screen & System Audio Recording, if an older \"NotchPet\" entry is already listed, select it and click \"–\" to remove the stale entry first.")
-                stepRow(number: "2", text: "Click \"+\" to add NotchPet.app and turn it ON, then click \"Relaunch & Apply\" (macOS requires a restart to apply Screen Recording permission).")
+                stepRow(number: "1", text: "In System Settings → Privacy & Security → Screen & System Audio Recording, if an older \"PetIsland\" entry is already listed, select it and click \"–\" to remove the stale entry first.")
+                stepRow(number: "2", text: "Click \"+\" to add PetIsland.app and turn it ON, then click \"Relaunch & Apply\" (macOS requires a restart to apply Screen Recording permission).")
                 stepRow(number: "3", text: "Or, if you granted the bottom section (System Audio Recording Only), click \"I Granted Audio-Only\" below!")
             }
             .padding(10)
@@ -125,7 +125,7 @@ final class MusicPermissionFlowController: NSObject, NSWindowDelegate {
             state: state,
             onOpenSettings: { [weak self] in
                 MusicReactor.requestAndOpenPermissionSettings()
-                self?.state.statusText = "Opened System Settings — toggle NotchPet ON, then click Check Again or I Granted Audio-Only."
+                self?.state.statusText = "Opened System Settings — toggle PetIsland ON, then click Check Again or I Granted Audio-Only."
             },
             onVerifyNow: { [weak self] in
                 Task { @MainActor in
@@ -145,7 +145,7 @@ final class MusicPermissionFlowController: NSObject, NSWindowDelegate {
 
         let hosting = NSHostingController(rootView: guideView)
         let win = NSWindow(contentViewController: hosting)
-        win.title = "NotchPet — Music Permission"
+        win.title = "PetIsland — Music Permission"
         win.styleMask = [.titled, .closable]
         win.level = .floating
         win.isReleasedWhenClosed = false
@@ -171,7 +171,7 @@ final class MusicPermissionFlowController: NSObject, NSWindowDelegate {
             onGrantedScreenCapture?()
         } else {
             let errInfo = detail ?? "Permission denied"
-            state.statusText = "macOS reported: \(errInfo). Remove any old NotchPet entry with \"–\", re-add NotchPet.app, then click \"Relaunch & Apply\"."
+            state.statusText = "macOS reported: \(errInfo). Remove any old PetIsland entry with \"–\", re-add PetIsland.app, then click \"Relaunch & Apply\"."
         }
     }
 

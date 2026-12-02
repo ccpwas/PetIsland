@@ -1,8 +1,8 @@
 .DS_Store
 .build/
 .swiftpm/
-NotchPet.app/
-NotchPet.app.staging/
+PetIsland.app/
+PetIsland.app.staging/
 AppIcon.iconset/
-NotchPet-rw.dmg
+PetIsland-rw.dmg
 *.dmg

@@ -174,7 +174,7 @@ final class CoreAudioBeatTap: @unchecked Sendable {
     private var tapID: AudioObjectID = kAudioObjectUnknown
     private var aggregateDeviceID: AudioObjectID = kAudioObjectUnknown
     private var ioProcID: AudioDeviceIOProcID?
-    private let queue = DispatchQueue(label: "com.local.NotchPet.coreAudioTap", qos: .userInteractive)
+    private let queue = DispatchQueue(label: "com.local.PetIsland.coreAudioTap", qos: .userInteractive)
 
     var isRunning: Bool {
         aggregateDeviceID != kAudioObjectUnknown
@@ -187,7 +187,7 @@ final class CoreAudioBeatTap: @unchecked Sendable {
         guard !processObjectIDs.isEmpty else { return false }
 
         let desc = CATapDescription(monoMixdownOfProcesses: processObjectIDs)
-        desc.name = "NotchPet Music Tap"
+        desc.name = "PetIsland Music Tap"
         desc.isPrivate = true
         desc.muteBehavior = .unmuted
 
@@ -198,9 +198,9 @@ final class CoreAudioBeatTap: @unchecked Sendable {
         }
 
         let tapUID = desc.uuid.uuidString
-        let aggUID = "com.local.NotchPet.agg.\(UUID().uuidString)"
+        let aggUID = "com.local.PetIsland.agg.\(UUID().uuidString)"
         let aggDict: [String: Any] = [
-            kAudioAggregateDeviceNameKey: "NotchPet Music Tap Device",
+            kAudioAggregateDeviceNameKey: "PetIsland Music Tap Device",
             kAudioAggregateDeviceUIDKey: aggUID,
             kAudioAggregateDeviceIsPrivateKey: true,
             kAudioAggregateDeviceIsStackedKey: false,
@@ -319,7 +319,7 @@ final class MusicReactor: ObservableObject {
     private var coreAudioTap: AnyObject?
     private var activeStreamPIDs: Set<pid_t> = []
     private let analyzer = LiveBeatAnalyzer()
-    private let audioQueue = DispatchQueue(label: "com.local.NotchPet.audioBeatQueue", qos: .userInteractive)
+    private let audioQueue = DispatchQueue(label: "com.local.PetIsland.audioBeatQueue", qos: .userInteractive)
     private var monitorTimer: Timer?
     private var distObservers: [NSObjectProtocol] = []
     private var audioStreamActive: Bool = false
@@ -360,7 +360,7 @@ final class MusicReactor: ObservableObject {
     }
 
     static func requestAndOpenPermissionSettings() {
-        // Registers NotchPet in System Settings -> Privacy & Security -> Screen & System Audio Recording
+        // Registers PetIsland in System Settings -> Privacy & Security -> Screen & System Audio Recording
         _ = CGRequestScreenCaptureAccess()
         if let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_ScreenCapture"),
            NSWorkspace.shared.open(url) {

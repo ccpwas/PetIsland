@@ -61,11 +61,11 @@ final class PetEngine: ObservableObject {
     private var tickCount: Int = 0
 
     private let saveURL: URL
-    private static let defaultsSaveKey = "NotchPet_SaveData_v1"
+    private static let defaultsSaveKey = "PetIsland_SaveData_v1"
 
     init() {
         let appSupport = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first!
-        let dir = appSupport.appendingPathComponent("NotchPet", isDirectory: true)
+        let dir = appSupport.appendingPathComponent("PetIsland", isDirectory: true)
         try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         self.saveURL = dir.appendingPathComponent("save.json")
 

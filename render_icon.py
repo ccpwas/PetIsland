@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Programmatically renders NotchPet's pixel-art macOS AppIcon.icns
+"""Programmatically renders PetIsland's pixel-art macOS AppIcon.icns
 featuring the 20% Creamy-White Pomeranian's head (no AI/external services)."""
 
 import math
